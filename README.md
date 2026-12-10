@@ -73,14 +73,11 @@ Perbandingan pada data uji (17.390 baris):
 
 | Model | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
-| Logistic Regression | [ISI] | [ISI] | [ISI] | [ISI] |
-| Decision Tree | [ISI] | [ISI] | [ISI] | [ISI] |
-| Random Forest | [ISI] | [ISI] | [ISI] | [ISI] |
+| Logistic Regression | 0.7972 |0.682| 0.4824 | 0.5651 |
+| Decision Tree | 0.8147 | 0.688 | 0.5883 |0.6343|
+| Random Forest | 0.8283 | 0.7798 | 0.5174 |0.622 |
 
-**Model terbaik: [ISI: nama model]** dengan F1 sebesar [ISI].
-
-[ISI: 2-3 kalimat analisis. Contoh: apakah recall cukup tinggi? Bagi hotel, booking batal yang
-terlewat biasanya lebih merugikan daripada alarm palsu.]
+**Model terbaik: Random Forest** dengan F1 sebesar 0,622.
 
 ### Confusion Matrix
 ![Confusion Matrix](models/confusion_matrix.png)
