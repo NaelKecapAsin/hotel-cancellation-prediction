@@ -88,7 +88,7 @@ Perbandingan pada data uji (17.390 baris):
 [ISI: sebutkan 3-5 fitur teratas dari gambar, dan jelaskan satu kalimat mengapa masuk akal.]
 
 ## Cara Menjalankan
-Versi yang dipakai: Python [ISI: hasil `python --version`].
+Versi yang dipakai: Python [3.14.6].
 
 1. Clone repositori:
    ```bash
