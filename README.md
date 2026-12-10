@@ -114,8 +114,8 @@ Untuk mengulang pembersihan dan pelatihan, jalankan `notebooks/01_eda_cleaning.i
 ### Contoh Penggunaan
 | Skenario | Input | Hasil |
 |---|---|---|
-| A | Lead time 300, deposit `Non Refund`, segmen `Groups` | [ISI: peluang batal] |
-| B | Lead time 5, deposit `No Deposit`, 2 permintaan khusus | [ISI: peluang batal] |
+| A | Lead time 300, deposit `Non Refund`, segmen `Groups` |  100% Peluang Dibatalkan |
+| B | Lead time 5, deposit `No Deposit`, 2 permintaan khusus | 0% Peluang dibatalkan |
 
 ## Keterbatasan
 - Data berasal dari dua hotel di Portugal, sehingga belum tentu cocok untuk hotel di Indonesia.
