@@ -77,7 +77,7 @@ Perbandingan pada data uji (17.390 baris):
 | Decision Tree | 0.8147 | 0.688 | 0.5883 |0.6343|
 | Random Forest | 0.8283 | 0.7798 | 0.5174 |0.622 |
 
-**Model terbaik: Random Forest** dengan F1 sebesar 0,622.
+**Model terbaik: Decision Tree** dengan F1 sebesar 0,6343.
 
 ### Confusion Matrix
 ![Confusion Matrix](models/confusion_matrix.png)
@@ -122,11 +122,11 @@ Untuk mengulang pembersihan dan pelatihan, jalankan `notebooks/01_eda_cleaning.i
 - Model hanya menandai risiko, keputusan akhir tetap pada manusia.
 
 ## Anggota dan Kontribusi
-| Nama | NIM | Kontribusi |
-|---|---|---|
-| Adrian Nathanael Dewanto | 21108052610003 | [ISI] |
-| Aisya Rizqi Pradania | 21108052610005 | [ISI] |
-| Aliyya Arvita Ramadhani | 21108052610010 | [ISI] |
+| Nama | NIM | 
+|---|---|
+| Adrian Nathanael Dewanto | 21108052610003 |
+| Aisya Rizqi Pradania | 21108052610005 | 
+| Aliyya Arvita Ramadhani | 21108052610010 | 
 
 ## Alur Kolaborasi
 Pekerjaan dibagi ke branch `feature/data-cleaning`, `feature/modeling`, `feature/demo-app`, dan
