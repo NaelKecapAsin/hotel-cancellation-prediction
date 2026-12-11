@@ -98,18 +98,19 @@ Versi yang dipakai: Python 3.14.6. Dan Install Git
 3. Buat dan aktifkan virtual environment
     ```bash
    py -m venv .venv
-   Lalu 
+4. Selanjutnya
+    ```bash
    .venv\Scripts\Activate.ps1
    ```
-2. Pasang library:
+5. Pasang library:
    ```bash
    python -m pip install -r requirements.txt
    ```
-3. Jalankan aplikasi demo:
+6. Jalankan aplikasi demo:
    ```bash
    python -m streamlit run src/app.py
    ```
-4. Buka `http://localhost:8501`, isi data booking, lalu klik **Prediksi**.
+7. Buka `http://localhost:8501`, isi data booking, lalu klik **Prediksi**.
 
 Untuk mengulang pembersihan dan pelatihan, jalankan `notebooks/01_eda_cleaning.ipynb` lalu
 `notebooks/02_modeling.ipynb` dengan **Run All**.
