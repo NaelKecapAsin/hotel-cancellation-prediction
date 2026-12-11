@@ -129,11 +129,11 @@ Untuk mengulang pembersihan dan pelatihan, jalankan `notebooks/01_eda_cleaning.i
 - Model hanya menandai risiko, keputusan akhir tetap pada manusia.
 
 ## Anggota dan Kontribusi
-| Nama | NIM | 
+| Nama | NIM | Akun GitHub |
 |---|---|
-| Adrian Nathanael Dewanto | 21108052610003 |
-| Aisya Rizqi Pradania | 21108052610005 | 
-| Aliyya Arvita Ramadhani | 21108052610010 | 
+| Adrian Nathanael Dewanto | 21108052610003 | NaelKecapAsin |
+| Aisya Rizqi Pradania | 21108052610005 | aisyarizqi | 
+| Aliyya Arvita Ramadhani | 21108052610010 | liyaa-beep |
 
 ## Alur Kolaborasi
 Pekerjaan dibagi ke branch `feature/data-cleaning`, `feature/modeling`, `feature/demo-app`, dan
