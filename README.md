@@ -130,7 +130,7 @@ Untuk mengulang pembersihan dan pelatihan, jalankan `notebooks/01_eda_cleaning.i
 
 ## Anggota dan Kontribusi
 | Nama | NIM | Akun GitHub |
-|---|---|
+|---|---|---|
 | Adrian Nathanael Dewanto | 21108052610003 | NaelKecapAsin |
 | Aisya Rizqi Pradania | 21108052610005 | aisyarizqi | 
 | Aliyya Arvita Ramadhani | 21108052610010 | liyaa-beep |
