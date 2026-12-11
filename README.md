@@ -85,7 +85,6 @@ Perbandingan pada data uji (17.390 baris):
 ### Fitur Paling Berpengaruh
 ![Feature Importance](models/feature_importance.png)
 
-[ISI: sebutkan 3-5 fitur teratas dari gambar, dan jelaskan satu kalimat mengapa masuk akal.]
 
 ## Cara Menjalankan
 Versi yang dipakai: Python 3.14.6. Dan Install Git
@@ -114,6 +113,10 @@ Versi yang dipakai: Python 3.14.6. Dan Install Git
 
 Untuk mengulang pembersihan dan pelatihan, jalankan `notebooks/01_eda_cleaning.ipynb` lalu
 `notebooks/02_modeling.ipynb` dengan **Run All**.
+
+## Tampilan
+<img width="368" height="500" alt="image" src="https://github.com/user-attachments/assets/d94a8557-f1c5-4064-b128-744c5d9ecc1f" />
+
 
 ### Contoh Penggunaan
 | Skenario | Input | Hasil |
