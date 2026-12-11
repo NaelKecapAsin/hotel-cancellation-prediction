@@ -87,29 +87,42 @@ Perbandingan pada data uji (17.390 baris):
 
 
 ## Cara Menjalankan
-Versi yang dipakai: Python 3.14.6. Dan Install Git
+**Prasyarat:** Windows, Python 3.14.6, dan Git.
 
 1. Clone repositori:
    ```bash
    git clone https://github.com/NaelKecapAsin/hotel-cancellation-prediction.git
    cd hotel-cancellation-prediction
    ```
-3. Buat dan aktifkan virtual environment
-    ```bash
+2. Buat virtual environment:
+   ```bash
    py -m venv .venv
-4. Selanjutnya
-    ```bash
+   ```
+3. Aktifkan virtual environment:
+   ```bash
    .venv\Scripts\Activate.ps1
    ```
-5. Pasang library:
+   Jika muncul pesan bahwa menjalankan script dinonaktifkan, jalankan sekali
+   `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`, lalu ulangi langkah ini.
+   Prompt akan diawali `(.venv)` jika berhasil.
+4. Pasang library:
    ```bash
    python -m pip install -r requirements.txt
    ```
-6. Jalankan aplikasi demo:
+5. Jalankan aplikasi demo dari folder utama proyek:
    ```bash
    python -m streamlit run src/app.py
    ```
-7. Buka `http://localhost:8501`, isi data booking, lalu klik **Prediksi**.
+6. Buka `http://localhost:8501`, isi data pemesanan, lalu klik **Cek risiko pembatalan**.
+   Tekan `Ctrl + C` di terminal untuk menghentikan aplikasi.
+
+### Jika terjadi masalah
+| Gejala | Solusi |
+|---|---|
+| `python` tidak dikenali | Pastikan virtual environment sudah aktif (langkah 3), atau pakai `py` |
+| Halaman memuat tetapi muncul teks error merah | Versi library tidak cocok. Pasang ulang dengan `requirements.txt` di virtual environment baru |
+| `FileNotFoundError` untuk model | Jalankan perintah dari folder `hotel-cancellation-prediction` |
+| Font tampil polos | Tidak ada internet saat memuat font. Fungsi aplikasi tidak terpengaruh |.
 
 Untuk mengulang pembersihan dan pelatihan, jalankan `notebooks/01_eda_cleaning.ipynb` lalu
 `notebooks/02_modeling.ipynb` dengan **Run All**.
