@@ -1,3 +1,4 @@
+import base64
 import json
 from pathlib import Path
 
@@ -8,6 +9,12 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "models"
 
+# Foto hero: taruh file di assets/hero.jpg (lihat panduan). Jika tidak ada,
+# hero memakai ilustrasi fasad hotel sebagai cadangan.
+FOTO_HERO = ROOT / "assets" / "hero.jpg"
+# Isi kredit foto sesuai sumbernya, contoh: "Foto: Nama Fotografer di Unsplash"
+FOTO_KREDIT = ""
+
 st.set_page_config(
     page_title="Prediksi Pembatalan Booking Hotel",
     page_icon="🛎️",
@@ -17,10 +24,11 @@ st.set_page_config(
 # ---------------------------------------------------------------------------
 # Gaya visual
 # Palet: laguna (hero), batu kapur (halaman), linen (kartu), kuningan (detail)
-# Huruf: Bodoni Moda (judul dan angka), Figtree (teks)
+# Huruf: Bodoni Moda (judul dan angka), Pinyon Script (satu frasa di judul),
+#        Figtree (teks)
 # ---------------------------------------------------------------------------
 CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap');
 
 :root {
   --lagoon: #14343A;
@@ -30,11 +38,13 @@ CSS = """
   --ink: #1C2A2D;
   --muted: #5E6B6D;
   --brass: #A98450;
+  --brass-light: #E6C98F;
   --sage: #3E7A66;
   --amber: #B8862F;
   --risk: #9E3B38;
   --line: #D3CEC0;
   --serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --script: 'Pinyon Script', 'Brush Script MT', cursive;
   --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
@@ -51,32 +61,84 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   padding-bottom: 4rem;
 }
 
-/* Hero */
-.hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: stretch;
-  background: var(--lagoon);
-  color: var(--linen);
+/* Hero berfoto */
+.hero-wrap { position: relative; margin-bottom: 4rem; }
+.hero2 {
+  position: relative;
+  min-height: 540px;
   border-radius: 6px;
   overflow: hidden;
-  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: 1.6rem 2rem 5.5rem;
+  background: var(--lagoon);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
 }
-.hero-text { padding: 3rem 3rem 2.6rem; max-width: 640px; }
-.hero h1 {
+.hero2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 52, 58, 0.62) 0%, rgba(20, 52, 58, 0.38) 45%, rgba(20, 52, 58, 0.78) 100%);
+}
+.hero2 > * { position: relative; z-index: 1; }
+.hero-brand {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  color: var(--linen);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(230, 201, 143, 0.7);
+}
+.hero-body { max-width: 760px; padding-top: 2rem; }
+.hero2 h1 {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(2rem, 4.2vw, 3.1rem);
-  line-height: 1.12;
+  font-size: clamp(2.2rem, 5.2vw, 4rem);
+  line-height: 1.08;
   letter-spacing: -0.01em;
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
   padding: 0 !important;
-  color: var(--linen);
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
-.hero p { color: #C9D6D3; font-size: 1.05rem; line-height: 1.6; max-width: 46ch; margin: 0 0 1.4rem; }
-.hero .credit { font-size: 0.9rem; color: var(--brass); margin: 0; }
-.hero-art { width: 300px; flex: none; align-self: flex-end; margin-right: 2.5rem; }
+.hero2 .script {
+  display: block;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 1.3em;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--brass-light);
+}
+.hero2 p { color: #EAF0EE; font-size: 1.08rem; line-height: 1.6; max-width: 52ch; margin: 0 auto 0.9rem; }
+.hero2 p.credit { font-size: 0.9rem; color: var(--brass-light); margin-bottom: 0; }
+.hero-art { position: absolute !important; right: 2rem; bottom: 0; width: 200px; }
 .hero-art svg { display: block; width: 100%; height: auto; }
+.foto-kredit { position: absolute !important; right: 1rem; bottom: 0.6rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.75); }
+
+/* Kotak info di tepi bawah hero */
+.hero-bar {
+  position: absolute;
+  left: 50%;
+  bottom: -2.4rem;
+  transform: translateX(-50%);
+  width: min(860px, 92%);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--linen);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(20, 52, 58, 0.18);
+}
+.hero-bar .cell { padding: 1rem 1.2rem; text-align: left; }
+.hero-bar .cell + .cell { border-left: 1px solid var(--line); }
+.hero-bar .cell span { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.2rem; }
+.hero-bar .cell strong { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--ink); }
 
 /* Judul bagian dalam form */
 .section-title {
@@ -174,15 +236,45 @@ button[data-baseweb="tab"] p { font-family: var(--sans); font-weight: 600; font-
 .advice { border-left: 3px solid var(--tone); padding: 0.3rem 0 0.3rem 0.9rem; margin-top: 1.2rem; font-size: 0.95rem; line-height: 1.55; }
 .folio-note { margin: 1.1rem 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--muted); }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .hero-art { display: none; }
-  .hero-text { padding: 2rem 1.5rem; }
+}
+@media (max-width: 760px) {
+  .hero2 { min-height: 460px; padding: 1.2rem 1.2rem 4rem; }
+  .hero-wrap { margin-bottom: 1.5rem; }
+  .hero-bar {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    margin: -1.6rem auto 0;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-bar .cell:nth-child(odd) { border-left: 0; }
+  .hero-bar .cell:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
   .meter i { animation: none; }
 }
 """
 st.markdown("<style>" + CSS + "</style>", unsafe_allow_html=True)
+
+
+@st.cache_data
+def css_foto(versi_file):
+    """Sematkan foto sebagai data URI supaya tidak butuh server gambar terpisah."""
+    if not FOTO_HERO.exists():
+        return ""
+    data = base64.b64encode(FOTO_HERO.read_bytes()).decode()
+    return ".hero2.foto{background-image:url(data:image/jpeg;base64," + data + ");}"
+
+
+ADA_FOTO = FOTO_HERO.exists()
+if ADA_FOTO:
+    st.markdown(
+        "<style>" + css_foto(FOTO_HERO.stat().st_mtime) + "</style>",
+        unsafe_allow_html=True,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -239,6 +331,15 @@ def tingkat(p):
     )
 
 
+def info_model():
+    path = MODELS / "hasil_perbandingan.csv"
+    if path.exists():
+        h = pd.read_csv(path)
+        t = h.sort_values("F1", ascending=False).iloc[0]
+        return str(t["Model"]), f"{t['F1']:.3f}".replace(".", ",")
+    return "-", "-"
+
+
 def fasad_hotel():
     jendela = []
     for baris in range(6):
@@ -257,6 +358,34 @@ def fasad_hotel():
         + '<rect x="110" y="258" width="80" height="42" fill="#14343A"/>'
         '<path d="M96 258h108v-8H96z" fill="#A98450"/>'
         "</svg>"
+    )
+
+
+def html_hero():
+    nama_model, f1 = info_model()
+    kelas = "hero2 foto" if ADA_FOTO else "hero2"
+    seni = "" if ADA_FOTO else f'<div class="hero-art">{fasad_hotel()}</div>'
+    kredit = f'<div class="foto-kredit">{FOTO_KREDIT}</div>' if ADA_FOTO and FOTO_KREDIT else ""
+    sel = [
+        ("Data latih", "86.949 reservasi"),
+        ("Dibatalkan", "27% dari data"),
+        ("Model terbaik", nama_model),
+        ("Skor F1", f1),
+    ]
+    bar = "".join(f'<div class="cell"><span>{a}</span><strong>{b}</strong></div>' for a, b in sel)
+    return (
+        '<div class="hero-wrap">'
+        f'<div class="{kelas}">{seni}'
+        '<div class="hero-brand">Prediksi Pembatalan Hotel</div>'
+        '<div class="hero-body">'
+        '<h1>Booking mana yang akan <span class="script">benar-benar menginap?</span></h1>'
+        "<p>Masukkan data satu reservasi. Model memperkirakan peluang pembatalannya, supaya tim front "
+        "office tahu tamu mana yang perlu dihubungi lebih dulu.</p>"
+        '<p class="credit">Tugas UAS Kecerdasan Buatan, Kelompok 10</p>'
+        "</div>"
+        f"{kredit}</div>"
+        f'<div class="hero-bar">{bar}</div>'
+        "</div>"
     )
 
 
@@ -300,15 +429,7 @@ KOSONG = (
 # ---------------------------------------------------------------------------
 # Hero
 # ---------------------------------------------------------------------------
-st.markdown(
-    '<div class="hero"><div class="hero-text">'
-    "<h1>Booking mana yang akan benar-benar menginap?</h1>"
-    "<p>Masukkan data satu reservasi. Model memperkirakan peluang pembatalannya, supaya tim front "
-    "office tahu tamu mana yang perlu dihubungi lebih dulu.</p>"
-    '<p class="credit">Tugas UAS Kecerdasan Buatan, Kelompok 10</p>'
-    f'</div><div class="hero-art">{fasad_hotel()}</div></div>',
-    unsafe_allow_html=True,
-)
+st.markdown(html_hero(), unsafe_allow_html=True)
 
 tab_cek, tab_model = st.tabs(["Cek reservasi", "Tentang model"])
 
