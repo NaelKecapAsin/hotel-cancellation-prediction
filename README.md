@@ -88,12 +88,18 @@ Perbandingan pada data uji (17.390 baris):
 [ISI: sebutkan 3-5 fitur teratas dari gambar, dan jelaskan satu kalimat mengapa masuk akal.]
 
 ## Cara Menjalankan
-Versi yang dipakai: Python [3.14.6].
+Versi yang dipakai: Python 3.14.6. Dan Install Git
 
 1. Clone repositori:
    ```bash
    git clone https://github.com/NaelKecapAsin/hotel-cancellation-prediction.git
    cd hotel-cancellation-prediction
+   ```
+3. Buat dan aktifkan virtual environment
+    ```bash
+   py -m venv .venv
+   Lalu 
+   .venv\Scripts\Activate.ps1
    ```
 2. Pasang library:
    ```bash
