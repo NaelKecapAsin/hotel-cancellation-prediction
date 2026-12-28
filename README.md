@@ -6,6 +6,8 @@ Dosen pengampu: Nughthoh Arfawi Kurdhi, S.Si., M.Si., Ph.D.
 Model machine learning ini memprediksi apakah sebuah booking hotel akan **dibatalkan** atau tidak.
 Topik ini mengangkat penerapan AI di bidang *hospitality*, khususnya manajemen pendapatan dan
 efisiensi operasional hotel.
+## Link app
+https://hotel-batal-kelompok10.streamlit.app/
 
 ## Latar Belakang
 Pembatalan booking membuat kamar kosong dan pendapatan hotel tidak pasti. Jika hotel tahu booking
